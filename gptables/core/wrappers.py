@@ -1179,7 +1179,9 @@ class GPWorkbook(Workbook):
                             self._strip_annotation_references(content)
                         )
 
-            link = {label: f"internal:'{label}'!A1"}
+            # Excel needs apostrophes in a quoted sheet name to be doubled
+            escaped_label = label.replace("'", "''")
+            link = {label: f"internal:'{escaped_label}'!A1"}
 
             contents_dict[label] = [link, contents_entry]
 
