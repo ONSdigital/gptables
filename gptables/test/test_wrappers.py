@@ -812,6 +812,21 @@ class TestGPWorkbook:
 
         assert got_contentsheet.__dict__ == exp_contentsheet.__dict__
 
+    def test_make_table_of_contents_escapes_apostrophes(
+        self, testbook, create_gptable_with_kwargs
+    ):
+        """
+        Test that an apostrophe in a sheet name is doubled in the link location,
+        and left as it is in the text shown for the link.
+        """
+        got_contentsheet = testbook.wb.make_table_of_contents(
+            sheets={"O'Brien": create_gptable_with_kwargs({"title": "Sheet title"})}
+        )
+
+        assert got_contentsheet.table["Sheet name"].tolist() == [
+            {"O'Brien": "internal:'O''Brien'!A1"}
+        ]
+
     def test_make_notesheet(self, testbook, create_gptable_with_kwargs):
         """
         Test that creating a notes table sheet using `make_notesheet` generates
